@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { Button } from '@/components/Button';
 import { PageShell } from '@/components/PageShell';
@@ -27,6 +28,10 @@ export default function NotFound() {
         <Button href="/" variant="outline" size={54} block>
           Go to the home page
         </Button>
+        <p style={{ marginTop: 10, fontSize: 17, lineHeight: 1.6, color: 'var(--text-soft)' }}>
+          Or try our free <Link href="/tambola-ticket-generator">ticket generator</Link>, the <Link href="/tambola-number-caller">number caller</Link>, or read the{' '}
+          <Link href="/articles">articles</Link> and the <Link href="/how-to-play">guide to playing</Link>.
+        </p>
       </div>
     </PageShell>
   );

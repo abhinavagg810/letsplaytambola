@@ -112,6 +112,7 @@ export function NumberCalls() {
               'Make a few calls your own: a nickname for the birthday girl’s age, or the year of a family wedding.',
               'Playing with elders? Keep the sound on, so every number is read out clearly on every phone.',
               <>New to the game? Read <a href="/how-to-play">How to play Tambola</a> and the <a href="/ways-to-win">26 ways to win</a>.</>,
+              <>Playing in one room with paper tickets? Our free <a href="/tambola-number-caller">number caller</a> reads these calls aloud from one screen, and the <a href="/tambola-ticket-generator">ticket generator</a> prints the tickets.</>,
             ]}
           />
         </Section>

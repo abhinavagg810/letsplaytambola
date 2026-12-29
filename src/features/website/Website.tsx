@@ -146,7 +146,35 @@ function HowItWorks() {
           </li>
         ))}
       </ol>
+      <FreeTools />
     </section>
+  );
+}
+
+const TOOLS: [href: string, title: string, body: string][] = [
+  ['/tambola-ticket-generator', 'Printable tickets', 'Up to 120 proper tickets on A4, with your party’s name on top and a calling sheet.'],
+  ['/tambola-number-caller', 'Number caller', 'One phone, laptop or TV calls the numbers aloud for the whole room. Works with paper tickets.'],
+];
+
+/** A small strip under How it works: the two free tools for same-room, paper games. */
+function FreeTools() {
+  return (
+    <div className={styles.tools}>
+      <div className={styles.toolsCopy}>
+        <span className={styles.kicker}>FREE TOOLS</span>
+        <h3 id="free-tools-h" className={styles.toolsTitle}>Playing on paper in one room?</h3>
+      </div>
+      <ul className={styles.toolsList}>
+        {TOOLS.map(([href, title, body]) => (
+          <li key={href}>
+            <Link href={href} className={styles.toolCard}>
+              <span className={styles.toolTitle}>{title}</span>
+              <span className={styles.toolBody}>{body}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

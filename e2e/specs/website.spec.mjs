@@ -56,7 +56,7 @@ const cases = [
   {
     id: 'WEB-03', area: 'Website', priority: 'P0', type: 'functional',
     title: 'Mobile menu: opens, lists the home sections, the guides, About and Contact, closes on tap, Escape and navigation',
-    steps: 'At 360px: tap Menu; read the rows; tap Close; open again and press Escape; open and tap "Join a game with a code"; open and tap "How it works"', expected: 'Rows "Join a game with a code", "How it works", "Features", "How to play", "Ways to win", "Number calls", "About us", "Contact" (≥ 54px tall); aria-expanded follows; navigation closes the menu; How it works scrolls to the section',
+    steps: 'At 360px: tap Menu; read the rows; tap Close; open again and press Escape; open and tap "Join a game with a code"; open and tap "How it works"', expected: 'Rows "Join a game with a code", "How it works", "Features", "How to play", "Ways to win", "Number calls", "Ticket generator", "Number caller", "Articles", "About us", "Contact" (≥ 54px tall); aria-expanded follows; navigation closes the menu; How it works scrolls to the section',
     run: async (t) => {
       const page = await t.device('android');
       await go(page, '/');
@@ -65,7 +65,7 @@ const cases = [
       equal(await menu.getAttribute('aria-expanded'), 'false', 'closed at first');
       await menu.click();
       const rows = page.locator('#site-menu a');
-      equal(await rows.allInnerTexts(), ['Join a game with a code', 'How it works', 'Features', 'How to play', 'Ways to win', 'Number calls', 'About us', 'Contact'], 'menu rows');
+      equal(await rows.allInnerTexts(), ['Join a game with a code', 'How it works', 'Features', 'How to play', 'Ways to win', 'Number calls', 'Ticket generator', 'Number caller', 'Articles', 'About us', 'Contact'], 'menu rows');
       for (const box of await rows.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height))) check(box >= 54, `menu row is ${box}px tall`);
       equal(await page.getByRole('button', { name: 'Close' }).getAttribute('aria-expanded'), 'true', 'aria-expanded when open');
       await page.getByRole('button', { name: 'Close' }).click();
@@ -88,14 +88,14 @@ const cases = [
   },
   {
     id: 'WEB-04', area: 'Website', priority: 'P1', type: 'functional',
-    title: 'Desktop header: logo, How it works, Features, How to play, About, Join a game, Host a game; sticky',
-    steps: 'At 1280px read the header links; scroll down 2000px; click each', expected: 'Six items + logo; no Menu button; header stays at the top; pills are 44px tall; each link lands on the right place',
+    title: 'Desktop header: logo, How it works, Features, How to play, Articles, About, Join a game, Host a game; sticky',
+    steps: 'At 1280px read the header links; scroll down 2000px; click each', expected: 'Seven items + logo; no Menu button; header stays at the top; pills are 44px tall; each link lands on the right place',
     run: async (t) => {
       const page = await t.device('desktop');
       await go(page, '/');
       await hydrated(page);
       const nav = page.getByRole('navigation', { name: 'Main' });
-      equal(await nav.getByRole('link').allInnerTexts(), ['How it works', 'Features', 'How to play', 'About', 'Join a game', 'Host a game'], 'nav items');
+      equal(await nav.getByRole('link').allInnerTexts(), ['How it works', 'Features', 'How to play', 'Articles', 'About', 'Join a game', 'Host a game'], 'nav items');
       check(!(await page.getByRole('button', { name: 'Menu' }).isVisible()), 'the Menu button shows on desktop');
       for (const name of ['Join a game', 'Host a game']) {
         const h = await nav.getByRole('link', { name }).evaluate((e) => e.getBoundingClientRect().height);
@@ -284,13 +284,16 @@ const cases = [
   {
     id: 'WEB-10', area: 'Website', priority: 'P1', type: 'functional',
     title: 'robots.txt and sitemap.xml',
-    steps: 'GET /robots.txt and /sitemap.xml', expected: 'robots disallows /g/, /api/ and /admin and points to the sitemap; the sitemap lists /, /host, /join, /privacy, /terms only (no game pages, no admin)',
+    steps: 'GET /robots.txt and /sitemap.xml', expected: 'robots disallows /g/, /api/ and /admin and points to the sitemap; the sitemap lists the site pages, the two tools, /articles and each article and topic (no game pages, no admin)',
     run: async (t) => {
       const robots = await (await fetch(BASE + '/robots.txt')).text();
       for (const line of ['User-Agent: *', 'Allow: /', 'Disallow: /g/', 'Disallow: /api/', 'Disallow: /admin', 'Sitemap: ']) check(robots.includes(line), `robots.txt lacks "${line}":\n${robots}`);
       const xml = await (await fetch(BASE + '/sitemap.xml')).text();
       const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname).sort();
-      equal(locs, ['/', '/about', '/contact', '/host', '/how-to-play', '/join', '/privacy', '/tambola-number-calls', '/terms', '/ways-to-win'], 'sitemap addresses');
+      equal(locs.filter((l) => !l.startsWith('/articles/')), ['/', '/about', '/articles', '/contact', '/host', '/how-to-play', '/join', '/privacy', '/tambola-number-caller', '/tambola-number-calls', '/tambola-ticket-generator', '/terms', '/ways-to-win'], 'sitemap addresses');
+      check(locs.some((l) => /^\/articles\/[a-z0-9-]+$/.test(l)), 'the sitemap lists the articles');
+      check(locs.some((l) => /^\/articles\/tag\/[a-z-]+$/.test(l)), 'the sitemap lists the article topics');
+      check(!locs.some((l) => l.startsWith('/g/') || l.startsWith('/admin')), 'no game or admin pages in the sitemap');
       t.note(robots.replace(/\n/g, ' | '));
     },
   },

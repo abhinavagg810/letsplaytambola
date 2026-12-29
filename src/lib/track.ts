@@ -95,6 +95,7 @@ export function flush(closing?: unknown): void {
 const PAGES: Record<string, string> = {
   '/': 'home', '/host': 'host', '/host/prizes': 'host_prizes', '/join': 'join', '/privacy': 'privacy', '/terms': 'terms',
   '/about': 'about', '/contact': 'contact', '/how-to-play': 'how_to_play', '/ways-to-win': 'guide_ways', '/tambola-number-calls': 'number_calls',
+  '/tambola-ticket-generator': 'tool_tickets', '/tambola-number-caller': 'tool_caller', '/articles': 'articles',
 };
 let lastPage = '';
 
@@ -104,7 +105,8 @@ export function trackPage(pathname: string): void {
     if (!here() || pathname === lastPage || pathname.startsWith('/g/')) return;
     lastPage = pathname;
     typed.clear();
-    const page = PAGES[pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname] ?? 'other';
+    const clean = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+    const page = PAGES[clean] ?? (/^\/articles\/tag\/[^/]+$/.test(clean) ? 'articles_tag' : /^\/articles\/[^/]+$/.test(clean) && clean !== '/articles/rss.xml' ? 'article' : 'other');
     track('page_view', { page });
     // A name remembered from last time counts as typed: the field is already filled in.
     if (page === 'host' && getSavedName()) once('host_name_typed');

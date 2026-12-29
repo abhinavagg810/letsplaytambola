@@ -176,6 +176,10 @@ export function HowToPlay() {
           enough for the whole room to hear the calls.
         </P>
         <P>
+          <b>On paper:</b> prefer printed tickets? Make and print up to 120 with our free <a href="/tambola-ticket-generator">ticket generator</a>, and let one phone,
+          laptop or TV call the numbers aloud with the free <a href="/tambola-number-caller">number caller</a>.
+        </P>
+        <P>
           <b>Across cities:</b> share the link in your WhatsApp group. Every number appears on every phone at the same moment, so Nani in Lucknow and the cousins in
           Bengaluru play the same game. Many families also keep a video call running for the chatter — the game itself needs no call.
         </P>

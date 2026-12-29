@@ -43,14 +43,29 @@ npm start
 | `/how-to-play` | Guide: how to play Tambola (Housie) and how to host a game here |
 | `/ways-to-win` | Guide: all 26 patterns with a picture of each (from `src/core/data.ts` + `miniCells()`) |
 | `/tambola-number-calls` | Guide: the 90 number calls the caller uses, printable |
+| `/tambola-ticket-generator` | Free tool: up to 120 printable tickets on A4 (3, 6 or 12 a page), reproducible with a set code, plus a calling sheet — all in the browser |
+| `/tambola-number-caller` | Free tool: one-screen caller for a room — random draw, voice, board, auto call, undo, TV mode, kept in the browser |
+| `/articles`, `/articles/SLUG`, `/articles/tag/TAG`, `/articles/page/N`, `/articles/rss.xml` | Articles (blog): newest first, topics, RSS |
 | `/about` | About us: the Letsplaytambola team, Delhi, India |
 | `/contact` | Contact us: the email address and a message form (stored for Admin → Messages) |
 | `/privacy`, `/terms` | Privacy Policy and Terms of Use (draft for a lawyer's review) |
 
-The content pages are static Server Components with no ads. The contact email is one setting, `NEXT_PUBLIC_CONTACT_EMAIL`
+The content pages, the two tools and the articles are static (prerendered) pages with no ads. The contact email is one setting, `NEXT_PUBLIC_CONTACT_EMAIL`
 (`.env.example`); without it the placeholder `hello@letsplaytambola.com` is shown — make sure the mailbox you show works.
 The contact form stores messages only once `supabase/migrations/0004_contact.sql` has been run (`supabase/README.md`); before
 that it tells people their message was not sent and shows the email address instead.
+
+## Articles
+
+Articles are Markdown files in `content/articles/`, one per day, named `YYYY-MM-DD-slug.md`, with front matter
+(title, description, date, slug, tags, author, optional sources and FAQ). They are read **at build time**
+(`src/features/articles/load.ts`) and every page is prerendered; a file dated after the build's date in India
+(`LPT_BUILD_DATE`, set in `next.config.ts`) is not published by that build. The Markdown is rendered by a small
+built-in reader (`src/features/articles/markdown.ts`) that never passes HTML through.
+
+To publish: add a file, run `npm test` (the content test checks every file — `src/features/articles/validate.ts`),
+`npx tsc --noEmit`, `npm run lint`, `npm run build`, then push to `main`. The editorial rules, the topic calendar and the
+exact steps for the daily scheduled job are in **`docs/ARTICLES.md`**.
 
 ## Admin panel
 
@@ -110,7 +125,8 @@ BASE_URL=http://localhost:3000 npm run e2e
 |---|---|
 | `src/app/` | Routes: `/`, `/host`, `/host/prizes`, `/join`, `/g/[code]`, the content pages above, `/privacy`, `/terms`, and the API under `/api` |
 | `src/components/` | Design system (see `docs/COMPONENTS.md`) |
-| `src/features/` | Website (with `website/guide/`: the content pages and the contact form), host setup, join, game (join card, lobby, live, results) |
+| `src/features/` | Website (with `website/guide/`: the content pages and the contact form), `tools/` (ticket generator, number caller), `articles/` (the blog), host setup, join, game (join card, lobby, live, results) |
+| `content/articles/` | The articles, one Markdown file each (`docs/ARTICLES.md`) |
 | `src/core/` | Game rules: tickets, 26 winning patterns, engine, tests |
 | `src/server/` | Game storage (memory or Supabase), realtime ping, rate limits, admin sign-in and statistics (`admin/`) |
 | `src/lib/` | Browser helpers: device token, API client, live game hook, sharing, caller voice |

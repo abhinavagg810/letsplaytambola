@@ -9,8 +9,15 @@ const SECURITY_HEADERS = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
 ];
 
+/** Today's date in India (UTC+5:30) when the build starts: an article dated later is not published by this build. */
+const BUILD_DATE_IST = new Date(Date.now() + 330 * 60_000).toISOString().slice(0, 10);
+
 const nextConfig: NextConfig = {
   /* config options here */
+  env: { LPT_BUILD_DATE: process.env.LPT_BUILD_DATE || BUILD_DATE_IST },
+  // The articles are read from content/articles at build time; ship them with the article routes too, in case a page is
+  // ever rendered on request (an unknown slug → 404).
+  outputFileTracingIncludes: { '/articles/**': ['./content/articles/**/*.md'], '/sitemap.xml': ['./content/articles/**/*.md'] },
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,

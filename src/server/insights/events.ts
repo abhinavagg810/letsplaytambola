@@ -15,7 +15,7 @@ const str = (max: number, re?: RegExp): Spec => ({ t: 'str', max, re });
 const int = (min: number, max: number): Spec => ({ t: 'int', min, max });
 const bool: Spec = { t: 'bool' };
 
-export const PAGES = ['home', 'host', 'host_prizes', 'join', 'privacy', 'terms', 'about', 'contact', 'how_to_play', 'guide_ways', 'number_calls', 'game_invite', 'game_finished', 'game_lobby', 'game_live', 'game_results', 'not_found', 'other'] as const;
+export const PAGES = ['home', 'host', 'host_prizes', 'join', 'privacy', 'terms', 'about', 'contact', 'how_to_play', 'guide_ways', 'number_calls', 'tool_tickets', 'tool_caller', 'articles', 'article', 'articles_tag', 'game_invite', 'game_finished', 'game_lobby', 'game_live', 'game_results', 'not_found', 'other'] as const;
 export const ROLES = ['host', 'player', 'visitor'] as const;
 /** Why a create / join / claim was refused: the API's own error codes. */
 export const REASONS = ['forbidden', 'invalid', 'state', 'not_yet', 'taken', 'full', 'no_token', 'bad_request', 'not_found', 'rate_limited', 'busy', 'server', 'network', 'unavailable', 'other'] as const;
@@ -57,6 +57,9 @@ export const EVENTS: Record<string, Record<string, Spec>> = {
   new_round: {}, results_seen: { role: en(...ROLES) }, host_own_tap: {},
   // the contact form (/contact): the topic chosen, or why sending failed — never what was typed
   contact_sent: { topic: en(...CONTACT_TOPIC_IDS) }, contact_failed: { reason: en(...REASONS) },
+  // the free tools: the ticket generator (how many, how many per page) and the offline caller
+  tool_tickets_generate: { count: int(1, 120), perPage: int(1, 12) }, tool_tickets_print: { count: int(1, 120) },
+  tool_caller_start: {}, tool_caller_auto: { sec: int(1, 60) }, tool_caller_finish: { called: int(0, 90) },
   // ads: an ad slot was at least half on screen for a second (once per slot per page view)
   ad_seen: { slot: en('lobby_player', 'lobby_host', 'results') },
   // problems

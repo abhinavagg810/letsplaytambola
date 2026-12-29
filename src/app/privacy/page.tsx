@@ -15,6 +15,8 @@
 //   • browser and device details, how the visitor arrived (referrer, campaign tags), and usage events are recorded;
 //   • a per-device record is kept (first/last seen, counts) — kept 90 days, visible only to the operator, erasable on request.
 // The sections "collect", "use", "share", "storage", "retention", "rights" and "children" below describe exactly that.
+// NEW since the fourth draft (/tambola-number-caller, /tambola-ticket-generator): the section "storage" now lists the caller's
+//   game and the generator's title / host name kept in the browser's localStorage — neither is sent to us.
 // NEW since the third draft (supabase/migrations/0004_contact.sql, src/server/contact.ts, /contact) — ask the lawyer to check:
 //   • the contact form: we store the topic, the message, the name and email / phone the person CHOOSES to type (both optional),
 //     the page they came from, and the IP address, approximate place and device details of that request; kept 90 days after it
@@ -103,6 +105,7 @@ const SECTIONS: LegalSection[] = [
       'The last name you typed, so you do not have to type it again next time.',
       'Your sound on/off choice for the voice caller.',
       'A random code for the current visit, kept only until you close the tab. It lets us count the pages and taps of one visit together.',
+      'If you use the free number caller: the numbers called so far and its settings, so a refresh does not lose your game. If you use the free ticket generator: the title and host’s name you typed for your tickets. These stay in your browser and are never sent to us.',
     ],
   },
   ...(ADS_ON

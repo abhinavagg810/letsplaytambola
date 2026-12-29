@@ -10,9 +10,10 @@ const NARROW_PAD = { padding: '0 16px' };
 
 /**
  * The shared sticky header (every page).
- * Desktop (≥ 860px): logo · How it works · Features · How to play · About · "Join a game" outline pill · "Host a game" marigold pill
- * (Features and About from 1040px, so the row never crowds; both are also in the footer).
- * Mobile: logo · "Host" pill · "Menu" pill that opens the list under the header: join, the home sections, the guides, About, Contact.
+ * Desktop (≥ 860px): logo · How it works · Features · How to play · Articles · About · "Join a game" outline pill · "Host a game" marigold pill
+ * (Features and About from 1040px, Articles from 1180px, so the row never crowds; all three are also in the footer).
+ * Mobile: logo · "Host" pill · "Menu" pill that opens the list under the header: join, the home sections, the guides,
+ * the free tools, Articles, About, Contact.
  * No props. See docs/COMPONENTS.md.
  */
 export function SiteHeader() {
@@ -43,6 +44,9 @@ export function SiteHeader() {
           </Link>
           <Link href="/how-to-play" className={styles.link}>
             How to play
+          </Link>
+          <Link href="/articles" className={`${styles.link} ${styles.roomier}`}>
+            Articles
           </Link>
           <Link href="/about" className={`${styles.link} ${styles.roomy}`}>
             About
@@ -82,6 +86,15 @@ export function SiteHeader() {
           </Link>
           <Link href="/tambola-number-calls" className={styles.row} onClick={close}>
             Number calls
+          </Link>
+          <Link href="/tambola-ticket-generator" className={styles.row} onClick={close}>
+            Ticket generator
+          </Link>
+          <Link href="/tambola-number-caller" className={styles.row} onClick={close}>
+            Number caller
+          </Link>
+          <Link href="/articles" className={styles.row} onClick={close}>
+            Articles
           </Link>
           <Link href="/about" className={styles.row} onClick={close}>
             About us

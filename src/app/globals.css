@@ -266,3 +266,11 @@ strong {
     scroll-behavior: auto !important;
   }
 }
+
+/* Paper: white page, no plum background (the printable tickets, the number calls list, articles). */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+}
